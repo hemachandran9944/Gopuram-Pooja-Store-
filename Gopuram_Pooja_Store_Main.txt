@@ -1,0 +1,60 @@
+[#Field: default]
+	
+	Add		: Tooltip	: $$DescName
+
+[Include:Barcode\Barcode.txt]
+[Include:Barcode\Barcode2.txt]
+
+[Include:What_up\What_up.txt]
+
+
+[Include:Sales Report\Sales Report.txt]
+[Include:Auto Receipt\Auto Receipt.txt]
+
+
+;[Include:Price List\Price List.txt]
+;[Include:Price List\Price List_2.txt]
+
+[Include:Alternative units\Alternative units.txt]
+
+[Include:StockitemCusto\StockitemCusto.txt]
+[Include:StockitemCusto\StockitemCusto2.txt]
+
+[Include:VoucherCusto\VoucherCusto.txt]
+
+[Include:Item_Allocation\Item_Allocation.txt]
+
+[Include:Sales Voucher Report\Sales_Voucher_Report_1.txt]
+[Include:Sales Voucher Report\Sales_Voucher_Report_2.txt]
+
+[Include:Report_Customization\Report_Customization.txt]
+
+		/*Hemachandran*/
+
+[Include:Report_Customization\Excel Sheet Impoer.txt]
+
+[#Menu :Gate way of Tally]
+Add :Button :Refresh TDL
+
+[Button :Refresh TDL]
+Title :"Refresh TDL"
+Key :Alt+X
+Action :Refresh TDL
+
+[System :Form keys]
+Key :Refresh TDL
+
+[System :Menu Keys]
+Key :Refresh TDL
+
+[#Form :Default]
+Key :Refresh TDL
+
+[#Menu :Default]
+Key :Refresh TDL
+
+
+;[#Menu:Gateway of Tally]
+;			
+;	Add		: Key Item	: After	 : @@LocBanking :  "Price List Report" : P	: Menu : STKAlterReport
+	

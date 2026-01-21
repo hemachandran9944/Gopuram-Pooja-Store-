@@ -1,0 +1,126 @@
+[#Field: default]
+	
+	Add		: Tooltip	: $$DescName
+
+
+
+[#Field: VCH StockItem]
+	
+    Use         : Item Name Field
+    Use			: Create StockItem   
+	Use			: Vch FetchInfStkItemSrc
+
+
+[#Field: VCHACC StockItem]
+
+		Set as      : $$Value
+				
+		Table       : Vch Stock Item Extract, EndofList, Create Master	    : NOT ##VCHStkCommonTable AND NOT @@IsPOSInvoice
+		Table       : List of ExtractStockItems, EndOfList, Create Master   : ##VCHStkCommonTable AND NOT @@IsPOSInvoice
+        Table       : List of POSStockItems, EndOfList, Create Master       : @@IsPOSInvoice
+
+		
+
+[#Collection: List of Stock Items]
+
+    Use         : Alias Collection
+    Title       : $$LocaleString:"List of Stock Items vishnu"
+    Type        : Stock Item
+    Fetch       : Name
+    Report      : Stock Item
+    Variable    : SStockItem
+    Trigger     : SStockItem
+    IsODBCTable : Yes
+	Option		: Stock Item Filter Methods	: @@FetchMasterMethods
+	
+
+
+[#Collection: Stock Item with UnitsExtract Remote]
+		
+		Use					: Extract Alias Collection	
+		Source Collection	: Stock Item with Units
+		Collection			: StockItem PartNo With Closing
+		Title       		: $$LocaleString:"List of Stock Items vishnu"
+		Format      		: $VchStkItmBalance : "Base"
+		Fetch       		: Name, VchStkItmBalance
+		Keep Source			: ...
+		Client Only 		: Yes
+		Column Align		: Left, Right
+		
+
+
+[#Collection: List of VchInvEntries]
+
+	Title		: $$LocaleString:"List of Stock Items vishnu"
+	Use			: MoreDtls List Template
+
+	Walk		: All Inventory Entries
+	
+	Compute		: IsDeemedPos	: ""
+	
+	Format		: $StockItemName, 25
+	Format		: $Index, 10
+	
+	Fetch		: StockItemName
+	Filter		: IsNotSysItemName
+
+
+[#Collection: Vch Stock Item Extract Remote]
+	
+	Title				: $$LocaleString:"List of Stock Items vishnu"
+	Collection 			: VCH StockItemAlias Src, VCH StockItemPartNo Src
+	Use					: Master Name Method Format
+	Set as		 		: $FirstName
+	Client Only			: Yes
+	Keep Source			: ().
+	Full Height			: Yes
+	Align				: Right
+
+	Format  			: $VchStkItmBalance   : "Base"
+	Column Align		: Left, Right
+
+
+[#Collection: Cenvat Rg23 AllItem List]
+
+	Title    			: $$LocaleString:"List of Stock Items vishnu"
+	Source Collection 	: Stock Item
+	Fetch				: Name, ExciseUnits
+
+	Compute Var			: vVchDate			: Date		: ##SVFromDate
+
+	By     	   			: Name     : $Name
+
+	Compute    			: BasicTariffType  	: $$GetExciseTariffType:$Name
+	Compute    			: ExciseItemType  	: If $$IsSysNameEqual:OtherInputs:$ExciseFGStockItemType Then $$SysName:PrincipalInput Else $ExciseFGStockItemType	
+	Compute    			: TaxUnitName		: $ExciseUnits
+	Compute    			: ExciseItemRepUOM  : $ExicseDSRItemRepUnits
+
+	Sort    			: Yes     			: $BasicTariffType, $Name
+
+	Filter    			: IsRG23TariffItemType, IsRG23SelectedTariffName, IsSameDSRTaxUnit, IsRG23SelectedRepUOM
+	
+
+[#Part: CMP TallyShopFeaturesTitle]
+
+	Add: Line: Grapes_IntergrationTitle,Grapes_Enableintegration;Grapes_IntergrationCMP
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	Lines			:	Grapes_IntergrationTitle,Grapes_Enableintegration
+	Scroll			:	Vertical
+	
+[Line: Grapes_IntergrationTitle]
+
+	Right Field		: 	Form SubTitle
+	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"Integration Details"
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+		
+[Line:Grapes_Enableintegration]
+	
+	Field			: 	Medium Prompt,Grapes_Enableintegration
+	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable Integration ?"
+	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+	Local 			: 	Field : Default 	  : Style     : Normal Bold
+	Space Top		: 	0.25
+
